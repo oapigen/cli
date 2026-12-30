@@ -9,6 +9,14 @@ afterEach(() => {
   execSync("rm -fr ./TEST_CONFIG.js");
 });
 
+test("should create a nested output directory without shell mkdir -p", () => {
+  const nested = "./TEST_API/nested/out";
+  execSync(
+    `node ./src/cli --output-dir ${nested} --file ./src/mocks/petstore-v3-short.json --template-file-name-code nested.js`,
+  );
+  expect(readFileSync(`${nested}/nested.js`, "utf8")).toBeTruthy();
+});
+
 test("should regenerate nonstandard file names", () => {
   execSync(
     `node ./src/cli --output-dir ./TEST_API --file ./src/mocks/petstore-v3-short.json --template-file-name-code random.js`,
