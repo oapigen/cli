@@ -3,8 +3,7 @@
 const { program } = require("commander");
 const { openapiGenerate } = require("../index");
 const path = require("path");
-const { existsSync, writeFileSync, readFileSync } = require("fs");
-const { execSync } = require("child_process");
+const { existsSync, writeFileSync, readFileSync, mkdirSync } = require("fs");
 const { version, name } = require("../../package.json");
 const { cosmiconfigSync } = require("cosmiconfig");
 const { compilePresets } = require("../lib/presets");
@@ -99,7 +98,7 @@ async function main(config) {
   const pathOutputDir = path.resolve(process.cwd(), compiledConfig.outputDir);
 
   if (existsSync(pathOutputDir) === false) {
-    execSync(`mkdir -p ${pathOutputDir}`);
+    mkdirSync(pathOutputDir, { recursive: true });
   }
 
   // Write files
